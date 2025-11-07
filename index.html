@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-black text-white flex flex-col items-center justify-center min-h-screen">
+    <div class="w-80 bg-zinc-900 rounded-3xl p-4 shadow-lg">
+      
+      <div class="bg-zinc-800 rounded-2xl mb-4 p-4 text-right overflow-hidden">
+        <div id="tempDisplay" class="text-gray-400 text-lg mb-1"></div>
+        <div id="resultDisplay" class="text-4xl font-semibold">0</div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2">
+
+        <div onclick="clearAll()" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-red-700 text-white text-2xl font-semibold shadow-lg border-2 border-red-800 hover:border-gray-400 active:scale-95 transition-transform">
+            AC
+          </div>
+        </div>
+
+        <div onclick="deleteLast()" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-700 text-white text-2xl font-semibold shadow-lg border-2 border-zinc-700 hover:border-gray-500 active:scale-95 transition-transform">
+            ⌫
+          </div>
+        </div>
+
+        <div onclick="handleButtonPress('%')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-700 text-white text-2xl font-semibold shadow-lg border-2 border-zinc-700 hover:border-gray-500 active:scale-95 transition-transform">
+            %
+          </div>
+        </div>
+
+        <div onclick="handleButtonPress('^2')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-700 text-white text-2xl font-semibold shadow-lg border-2 border-zinc-700 hover:border-gray-500 active:scale-95 transition-transform">
+            X²
+          </div>
+        </div>
+
+        <div onclick="handleButtonPress('(')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-700 text-white text-2xl font-semibold shadow-lg border-2 border-zinc-700 hover:border-gray-500 active:scale-95 transition-transform">
+            (
+          </div>
+        </div>
+
+        <div onclick="handleButtonPress(')')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-700 text-white text-2xl font-semibold shadow-lg border-2 border-zinc-700 hover:border-gray-500 active:scale-95 transition-transform">
+            )
+          </div>
+        </div>
+
+        <div onclick="handleButtonPress('√(')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-700 text-white text-2xl font-semibold shadow-lg border-2 border-zinc-700 hover:border-gray-500 active:scale-95 transition-transform">
+            √
+          </div>
+        </div>
+
+        <div onclick="handleButtonPress('/')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-yellow-600 text-white text-2xl font-semibold shadow-lg border-2 border-yellow-700 hover:border-gray-400 active:scale-95 transition-transform">
+            ÷
+          </div>
+        </div>
+
+        <div onclick="handleButtonPress('7')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-800 text-2xl font-semibold shadow-lg hover:border-gray-500 border-2 border-zinc-800 active:scale-95 transition-transform">7</div>
+        </div>
+
+        <div onclick="handleButtonPress('8')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-800 text-2xl font-semibold shadow-lg hover:border-gray-500 border-2 border-zinc-800 active:scale-95 transition-transform">8</div>
+        </div>
+
+        <div onclick="handleButtonPress('9')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-800 text-2xl font-semibold shadow-lg hover:border-gray-500 border-2 border-zinc-800 active:scale-95 transition-transform">9</div>
+        </div>
+
+        <div onclick="handleButtonPress('*')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-yellow-600 text-white text-2xl font-semibold shadow-lg border-2 border-yellow-700 hover:border-gray-400 active:scale-95 transition-transform">
+            ×
+          </div>
+        </div>
+
+        <div onclick="handleButtonPress('4')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-800 text-2xl font-semibold shadow-lg hover:border-gray-500 border-2 border-zinc-800 active:scale-95 transition-transform">4</div>
+        </div>
+
+        <div onclick="handleButtonPress('5')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-800 text-2xl font-semibold shadow-lg hover:border-gray-500 border-2 border-zinc-800 active:scale-95 transition-transform">5</div>
+        </div>
+
+        <div onclick="handleButtonPress('6')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-800 text-2xl font-semibold shadow-lg hover:border-gray-500 border-2 border-zinc-800 active:scale-95 transition-transform">6</div>
+        </div>
+
+        <div onclick="handleButtonPress('-')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-yellow-600 text-white text-2xl font-semibold shadow-lg border-2 border-yellow-700 hover:border-gray-400 active:scale-95 transition-transform">
+            -
+          </div>
+        </div>
+
+        <div onclick="handleButtonPress('1')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-800 text-2xl font-semibold shadow-lg hover:border-gray-500 border-2 border-zinc-800 active:scale-95 transition-transform">1</div>
+        </div>
+
+        <div onclick="handleButtonPress('2')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-800 text-2xl font-semibold shadow-lg hover:border-gray-500 border-2 border-zinc-800 active:scale-95 transition-transform">2</div>
+        </div>
+
+        <div onclick="handleButtonPress('3')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-800 text-2xl font-semibold shadow-lg hover:border-gray-500 border-2 border-zinc-800 active:scale-95 transition-transform">3</div>
+        </div>
+
+        <div onclick="handleButtonPress('+')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-yellow-600 text-white text-2xl font-semibold shadow-lg border-2 border-yellow-700 hover:border-gray-400 active:scale-95 transition-transform">
+            +
+          </div>
+        </div>
+
+        <div onclick="handleButtonPress('0')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-800 text-2xl font-semibold shadow-lg hover:border-gray-500 border-2 border-zinc-800 active:scale-95 transition-transform">0</div>
+        </div>
+
+        <div onclick="handleButtonPress('.')" class="flex justify-center items-center">
+          <div class="rounded-full h-20 w-20 flex items-center justify-center bg-stone-800 text-2xl font-semibold shadow-lg hover:border-gray-500 border-2 border-zinc-800 active:scale-95 transition-transform">.</div>
+        </div>
+
+        <div onclick="calculateResult()" class="col-span-2 flex justify-center items-center">
+          <div class="rounded-full h-20 w-full flex items-center justify-center bg-yellow-600 text-white text-3xl font-semibold shadow-lg border-2 border-yellow-700 hover:border-gray-400 active:scale-95 transition-transform">
+            =
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
